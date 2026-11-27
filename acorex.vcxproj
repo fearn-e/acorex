@@ -232,6 +232,7 @@
     <ClCompile Include="..\..\..\addons\ofxGui\src\ofxToggle.cpp" />
     <ClCompile Include="src\Utilities\Log.cpp" />
     <ClCompile Include="src\Utilities\MIDI.cpp" />
+    <ClCompile Include="src\Utilities\ofxHorizontalPanel.cpp" />
     <ClCompile Include="src\Utilities\ofxPercentSlider.cpp" />
     <ClCompile Include="src\Versioning.cpp" />
   </ItemGroup>
@@ -308,6 +309,7 @@
     <ClInclude Include="..\..\..\addons\ofxGui\src\ofxToggle.h" />
     <ClInclude Include="src\Utilities\Log.h" />
     <ClInclude Include="src\Utilities\MIDI.h" />
+    <ClInclude Include="src\Utilities\ofxHorizontalPanel.h" />
     <ClInclude Include="src\Utilities\ofxPercentSlider.h" />
     <ClInclude Include="src\Utilities\TemporaryDefaults.h" />
     <ClInclude Include="src\Utilities\TemporaryKeybinds.h" />

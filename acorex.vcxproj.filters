@@ -172,8 +172,9 @@
     <ClCompile Include="src\Versioning.cpp">
       <Filter>src</Filter>
     </ClCompile>
-    <ClCompile Include="ActionsMenu.cpp">
-      <Filter>src</Filter>
+    <ClCompile Include="src\ActionsMenu.cpp" />
+    <ClCompile Include="src\Utilities\ofxHorizontalPanel.cpp">
+      <Filter>src\Utilities</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -476,8 +477,9 @@
     <ClInclude Include="src\Versioning.h">
       <Filter>src</Filter>
     </ClInclude>
-    <ClInclude Include="ActionsMenu.h">
-      <Filter>src</Filter>
+    <ClInclude Include="src\ActionsMenu.h" />
+    <ClInclude Include="src\Utilities\ofxHorizontalPanel.h">
+      <Filter>src\Utilities</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
