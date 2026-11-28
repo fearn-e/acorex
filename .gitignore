@@ -1,14 +1,9 @@
-
+# build files and executable output
 bin/
+build/
 
-obj/
-
-.vs/
-
+# default locations for OF and dependencies
 deps/
 
-deps-pre-build/
-
-libs/
-
-openframeworks/
+# not sure if this still needed
+.vs/
