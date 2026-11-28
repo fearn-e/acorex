@@ -53,6 +53,6 @@ void VersionString::ComputeVersionString ( )
 
     std::string compileTimestamp = compileDay + "." + compileMonth + "." + compileYear + "_" + compileTime;
 
-    versionString += "_" + compileTimestamp + "_" + ACOREX_VERSION_STATUS;
+    versionString += "_" + compileTimestamp + "_" + "TEMP_FIX_VERSION_STATUS_IN_BUILD";
 #endif
 }
