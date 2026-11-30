@@ -27,7 +27,7 @@ set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>DLL")
 
 # dependency paths
 set(DEPS_FOLDER "${CMAKE_CURRENT_SOURCE_DIR}/deps")
-set(OF_ROOT "${DEPS_FOLDER}/openFrameworks")
+set(OF_ROOT "${DEPS_FOLDER}/openframeworks")
 set(FLUID_PATH "${DEPS_FOLDER}/flucoma-core" CACHE PATH "")
 set(HISS_PATH "${DEPS_FOLDER}/hisstools_library" CACHE PATH "")
 set(EIGEN_PATH "${DEPS_FOLDER}/eigen" CACHE PATH "")
