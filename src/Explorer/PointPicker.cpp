@@ -326,7 +326,7 @@ size_t SubtractFromBigger ( size_t a, size_t b )
 {
     if ( a >= b )
         return a - b;
-    if ( b > a )
+    else
         return b - a;
 }
 
@@ -423,6 +423,8 @@ std::optional<Utilities::PointFT> Explorer::PointPicker::FindNearestToPosition (
 
         return nearestPoint;
     }
+
+    return std::nullopt;
 }
 
 void Explorer::PointPicker::FindRandom ( )
