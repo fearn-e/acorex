@@ -25,6 +25,11 @@ cmake_minimum_required(VERSION 3.22)
 # set to MultiThreadedDLL (MD) to align with OF, overriding FluCoMa's MT setting
 set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>DLL")
 
+# TODO - AUTOMATE DEPS STUFF
+# make deps/ directory
+# add option to force clearing and re-downloading deps/
+# FetchContent OpenFrameworks
+
 # dependency paths
 set(DEPS_FOLDER "${CMAKE_CURRENT_SOURCE_DIR}/deps")
 set(OF_ROOT "${DEPS_FOLDER}/openframeworks")
@@ -35,8 +40,6 @@ set(SPECTRA_PATH "${DEPS_FOLDER}/spectra" CACHE PATH "")
 # set(JSON_PATH "${DEPS_FOLDER}/json" CACHE PATH "")
 set(MEMORY_PATH "${DEPS_FOLDER}/memory" CACHE PATH "")
 set(FMT_PATH "${DEPS_FOLDER}/fmt" CACHE PATH "")
-
-include("${OF_ROOT}/libs/openFrameworksCompiled/project/CMake/ccache.cmake")
 
 # app/project name
 set(ACOREX_NAME "ACorEx")
