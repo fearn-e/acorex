@@ -76,12 +76,9 @@ check_dependency_download(${ACOREX_FORCE_DOWNLOAD_DEPS} openframeworks "${ACOREX
 set(OF_ROOT "${ACOREX_DEPS_FOLDER}/openframeworks")
 #execute_process(COMMAND "${OF_ROOT}/scripts/dev/download_libs.sh")
 
-message(WARNING "ACOREX_DEBUG - DEBUG FINISHED 1")
-return()
-
-check_dependency_download(${ACOREX_FORCE_DOWNLOAD_DEPS} "${OF_ROOT}/addons/ofxDropdown" "https://github.com/fearn-e/ofxDropdown" "master" )
-check_dependency_download(${ACOREX_FORCE_DOWNLOAD_DEPS} "${OF_ROOT}/addons/ofxAudioFile" "https://github.com/fearn-e/ofxAudioFile" "master" )
-check_dependency_download(${ACOREX_FORCE_DOWNLOAD_DEPS} "${OF_ROOT}/addons/ofxMidi" "https://github.com/fearn-e/ofxMidi" "master" )
+check_dependency_download(${ACOREX_FORCE_DOWNLOAD_DEPS} ofxDropdown "${OF_ROOT}/addons/ofxDropdown" "https://github.com/fearn-e/ofxDropdown" "master" )
+check_dependency_download(${ACOREX_FORCE_DOWNLOAD_DEPS} ofxAudioFile "${OF_ROOT}/addons/ofxAudioFile" "https://github.com/fearn-e/ofxAudioFile" "master" )
+check_dependency_download(${ACOREX_FORCE_DOWNLOAD_DEPS} ofxMidi "${OF_ROOT}/addons/ofxMidi" "https://github.com/fearn-e/ofxMidi" "master" )
 
 message(WARNING "ACOREX_DEBUG - DEBUG FINISHED 2")
 return()
