@@ -73,15 +73,12 @@ endfunction()
 
 check_dependency_download(${ACOREX_FORCE_DOWNLOAD_DEPS} FluCoMa "${ACOREX_DEPS_FOLDER}/flucoma-core" "https://github.com/fearn-e/flucoma-core" "acorex" )
 check_dependency_download(${ACOREX_FORCE_DOWNLOAD_DEPS} openframeworks "${ACOREX_DEPS_FOLDER}/openframeworks" "https://github.com/fearn-e/openframeworks" "acorex" )
-set(OF_ROOT "${ACOREX_DEPS_FOLDER}/openframeworks-src")
+set(OF_ROOT "${ACOREX_DEPS_FOLDER}/openframeworks")
 #execute_process(COMMAND "${OF_ROOT}/scripts/dev/download_libs.sh")
 
-message(WARNING "ACOREX_DEBUG - DEBUG FINISHED 1")
-return()
-
-check_dependency_download(${ACOREX_FORCE_DOWNLOAD_DEPS} "${OF_ROOT}/addons/ofxDropdown" "https://github.com/fearn-e/ofxDropdown" "master" )
-check_dependency_download(${ACOREX_FORCE_DOWNLOAD_DEPS} "${OF_ROOT}/addons/ofxAudioFile" "https://github.com/fearn-e/ofxAudioFile" "master" )
-check_dependency_download(${ACOREX_FORCE_DOWNLOAD_DEPS} "${OF_ROOT}/addons/ofxMidi" "https://github.com/fearn-e/ofxMidi" "master" )
+check_dependency_download(${ACOREX_FORCE_DOWNLOAD_DEPS} ofxDropdown "${OF_ROOT}/addons/ofxDropdown" "https://github.com/fearn-e/ofxDropdown" "master" )
+check_dependency_download(${ACOREX_FORCE_DOWNLOAD_DEPS} ofxAudioFile "${OF_ROOT}/addons/ofxAudioFile" "https://github.com/fearn-e/ofxAudioFile" "master" )
+check_dependency_download(${ACOREX_FORCE_DOWNLOAD_DEPS} ofxMidi "${OF_ROOT}/addons/ofxMidi" "https://github.com/fearn-e/ofxMidi" "master" )
 
 message(WARNING "ACOREX_DEBUG - DEBUG FINISHED 2")
 return()
@@ -117,8 +114,8 @@ of_add_app(${ACOREX_NAME} ADDONS ofxAudioFile ofxDropdown ofxGui ofxMidi ofxOsc)
 #         maybe even push it back upstream if the changes are good and clean
 
 # TEMP file dialog crash fix until issue is resolved on OF repo
-set_property(TARGET openFrameworks_deps APPEND PROPERTY
-    INTERFACE_LINK_OPTIONS "LINKER:--exclude-libs,libpng16.a")
+# set_property(TARGET openFrameworks_deps APPEND PROPERTY
+#     INTERFACE_LINK_OPTIONS "LINKER:--exclude-libs,libpng16.a")
 
 # compile with /bigobj on windows
 if(MSVC)
