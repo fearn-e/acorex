@@ -114,8 +114,8 @@ of_add_app(${ACOREX_NAME} ADDONS ofxAudioFile ofxDropdown ofxGui ofxMidi ofxOsc)
 #         maybe even push it back upstream if the changes are good and clean
 
 # TEMP file dialog crash fix until issue is resolved on OF repo
-set_property(TARGET openFrameworks_deps APPEND PROPERTY
-    INTERFACE_LINK_OPTIONS "LINKER:--exclude-libs,libpng16.a")
+# set_property(TARGET openFrameworks_deps APPEND PROPERTY
+#     INTERFACE_LINK_OPTIONS "LINKER:--exclude-libs,libpng16.a")
 
 # compile with /bigobj on windows
 if(MSVC)
