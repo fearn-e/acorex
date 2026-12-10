@@ -31,6 +31,10 @@ cmake_minimum_required(VERSION 3.22)
 # set to MultiThreadedDLL (MD) to align with OF, overriding FluCoMa's MT setting
 set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>DLL")
 
+if(NOT CMAKE_BUILD_TYPE)
+  set(CMAKE_BUILD_TYPE Release CACHE STRING "" FORCE)
+endif()
+
 # TODO - AUTOMATE DEPS STUFF
 # make deps/ directory
 # add option to force clearing and re-downloading deps/
@@ -38,7 +42,7 @@ set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>DLL")
 
 set(ACOREX_DEPS_FOLDER "${CMAKE_CURRENT_SOURCE_DIR}/deps")
 
-if(NOT DEFINED ACOREX_FORCE_DOWNLOAD_DEPS)
+if(NOT ACOREX_FORCE_DOWNLOAD_DEPS)
   set(ACOREX_FORCE_DOWNLOAD_DEPS OFF)
 endif()
 
@@ -73,7 +77,7 @@ endfunction()
 
 check_dependency_download(${ACOREX_FORCE_DOWNLOAD_DEPS} FluCoMa "${ACOREX_DEPS_FOLDER}/flucoma-core" "https://github.com/fearn-e/flucoma-core" "acorex" )
 check_dependency_download(${ACOREX_FORCE_DOWNLOAD_DEPS} openframeworks "${ACOREX_DEPS_FOLDER}/openframeworks" "https://github.com/fearn-e/openframeworks" "acorex" )
-set(OF_ROOT "${ACOREX_DEPS_FOLDER}/openframeworks")
+set(OF_ROOT "${ACOREX_DEPS_FOLDER}/openframeworks" CACHE PATH "")
 #execute_process(COMMAND "${OF_ROOT}/scripts/dev/download_libs.sh")
 
 check_dependency_download(${ACOREX_FORCE_DOWNLOAD_DEPS} ofxDropdown "${OF_ROOT}/addons/ofxDropdown" "https://github.com/fearn-e/ofxDropdown" "master" )
