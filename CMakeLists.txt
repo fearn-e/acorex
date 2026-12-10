@@ -77,7 +77,7 @@ endfunction()
 
 check_dependency_download(${ACOREX_FORCE_DOWNLOAD_DEPS} FluCoMa "${ACOREX_DEPS_FOLDER}/flucoma-core" "https://github.com/fearn-e/flucoma-core" "acorex" )
 check_dependency_download(${ACOREX_FORCE_DOWNLOAD_DEPS} openframeworks "${ACOREX_DEPS_FOLDER}/openframeworks" "https://github.com/fearn-e/openframeworks" "acorex" )
-set(OF_ROOT "${ACOREX_DEPS_FOLDER}/openframeworks")
+set(OF_ROOT "${ACOREX_DEPS_FOLDER}/openframeworks" CACHE PATH "")
 #execute_process(COMMAND "${OF_ROOT}/scripts/dev/download_libs.sh")
 
 check_dependency_download(${ACOREX_FORCE_DOWNLOAD_DEPS} ofxDropdown "${OF_ROOT}/addons/ofxDropdown" "https://github.com/fearn-e/ofxDropdown" "master" )
