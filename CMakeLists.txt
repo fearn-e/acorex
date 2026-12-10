@@ -31,6 +31,10 @@ cmake_minimum_required(VERSION 3.22)
 # set to MultiThreadedDLL (MD) to align with OF, overriding FluCoMa's MT setting
 set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>DLL")
 
+if(NOT CMAKE_BUILD_TYPE)
+  set(CMAKE_BUILD_TYPE Release CACHE STRING "" FORCE)
+endif()
+
 # TODO - AUTOMATE DEPS STUFF
 # make deps/ directory
 # add option to force clearing and re-downloading deps/
