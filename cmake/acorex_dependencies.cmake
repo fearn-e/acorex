@@ -66,7 +66,7 @@ set(FMT_PATH                  "${ACOREX_DEPS_FOLDER}/fmt"               CACHE PA
 #--- of ---
 clone_dep_if_missing("${ACOREX_DEPS_FOLDER}/openframeworks"   https://github.com/fearn-e/openframeworks         acorex    blobless)
 execute_process(COMMAND
-  "${OF_ROOT}/scripts/dev/download_libs.sh" -b
+  bash "${OF_ROOT}/scripts/dev/download_libs.sh" -b
 )
 
 #--- of addons ---
