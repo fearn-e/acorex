@@ -65,8 +65,15 @@ set(FMT_PATH                  "${ACOREX_DEPS_FOLDER}/fmt"               CACHE PA
 
 #--- of ---
 clone_dep_if_missing("${ACOREX_DEPS_FOLDER}/openframeworks"   https://github.com/fearn-e/openframeworks         acorex    blobless)
+set(OF_DOWNLOAD_LIBS_PLATFORM)
+if(MSVC)
+  list(APPEND OF_DOWNLOAD_LIBS_PLATFORM -p vs)
+elseif(MINGW)
+  list(APPEND OF_DOWNLOAD_LIBS_PLATFORM -p msys2)
+endif()
 execute_process(COMMAND
-  bash "${OF_ROOT}/scripts/dev/download_libs.sh" -b
+  bash "${OF_ROOT}/scripts/dev/download_libs.sh"
+  ${OF_DOWNLOAD_LIBS_PLATFORM} -b
 )
 
 #--- of addons ---
