@@ -38,12 +38,13 @@ endif()
 set(ACOREX_NAME "ACorEx")
 project(${ACOREX_NAME} LANGUAGES C CXX)
 
-# deps folder for less re-downloading when clearing build/
+# setup dependencies
 include("${CMAKE_CURRENT_SOURCE_DIR}/cmake/acorex_dependencies.cmake")
 
+# include openframeworks
 include("${OF_ROOT}/libs/openFrameworksCompiled/project/CMake/openFrameworks.cmake")
 
-# SOURCE files and ADDONS, configuring the app itself and OF
+# main app target + openframeworks linking
 of_add_app(${ACOREX_NAME} ADDONS ofxAudioFile ofxDropdown ofxGui ofxMidi ofxOsc)
 
 # compile with /bigobj on windows
@@ -51,7 +52,7 @@ if(MSVC)
     target_compile_options(${ACOREX_NAME} PRIVATE /bigobj)
 endif()
 
-# fetch and setup flucoma cmake stuff
+# include flucoma
 include(FetchContent)
 set(FETCHCONTENT_QUIET FALSE)
 FetchContent_Declare(
