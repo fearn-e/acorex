@@ -21,7 +21,7 @@ jobs:
       #contents: write
     
     steps:
-    - uses: actions/checkout@v3
+    - uses: actions/checkout@v4
 
     - name: Install OF system dependencies
       if: matrix.os == 'ubuntu-24.04'
