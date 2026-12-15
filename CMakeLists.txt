@@ -40,10 +40,6 @@ project(${ACOREX_NAME} LANGUAGES C CXX)
 
 # deps folder for less re-downloading when clearing build/
 include("${CMAKE_CURRENT_SOURCE_DIR}/cmake/acorex_dependencies.cmake")
-if(ACOREX_DEPS_ERROR)
-  message("cancelling cmake run...")
-  return()
-endif()
 
 include("${OF_ROOT}/libs/openFrameworksCompiled/project/CMake/openFrameworks.cmake")
 
