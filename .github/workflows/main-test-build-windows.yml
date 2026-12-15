@@ -1,39 +1,55 @@
-name: Main Branch Test Build - Windows
+name: ACorEx CI
 
 on:
-  push:
-    branches:
-      - main
   workflow_dispatch:
+  push:
+    branches: [ main ]
+  #pull_request:
+    #branches: [ main ]
+
+env:  
+  BUILD_TYPE: Release
 
 jobs:
   build:
-    runs-on: windows-latest
-    permissions:
-      contents: write
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-24.04, windows-latest, macOS-latest]
+      fail-fast: false 
+    #permissions:
+      #contents: write
     
     steps:
-    - name: Download openFrameworks
-      shell: bash
-      run: |
-        git -c advice.detachedHead=false clone --depth 1 -b "acorex" https://github.com/fearn-e/openframeworks 
-        ./openframeworks/scripts/vs/download_libs.sh
+    - uses: actions/checkout@v3
 
-    - name: Checkout repository
-      uses: actions/checkout@v4
-      with:
-        path: openframeworks/apps/myApps/acorex
+    - name: Configure CMake
+      run: cmake -B ${{github.workspace}}/build -DCMAKE_BUILD_TYPE=${{env.BUILD_TYPE}}
+
+    - name: Build
+      run: cmake --build ${{github.workspace}}/build --config ${{env.BUILD_TYPE}}
+
+    # - name: Download openFrameworks
+    #   shell: bash
+    #   run: |
+    #     git -c advice.detachedHead=false clone --depth 1 -b "acorex" https://github.com/fearn-e/openframeworks 
+    #     ./openframeworks/scripts/vs/download_libs.sh
+
+    # - name: Checkout repository
+    #   uses: actions/checkout@v4
+    #   with:
+    #     path: openframeworks/apps/myApps/acorex
     
-    - name: Setup CMake
-      uses: lukka/get-cmake@latest
+    # - name: Setup CMake
+    #   uses: lukka/get-cmake@latest
     
-    - name: Add MSBuild to PATH
-      uses: microsoft/setup-msbuild@v2
+    # - name: Add MSBuild to PATH
+    #   uses: microsoft/setup-msbuild@v2
     
-    - name: Run build-deps script
-      shell: bash
-      run: cd openframeworks/apps/myApps/acorex && ./build-deps.sh
+    # - name: Run build-deps script
+    #   shell: bash
+    #   run: cd openframeworks/apps/myApps/acorex && ./build-deps.sh
     
-    - name: Build solution in Release mode
-      working-directory: openframeworks/apps/myApps/acorex
-      run: msbuild acorex.sln /p:Configuration=Release /p:Platform=x64 /m
+    # - name: Build solution in Release mode
+    #   working-directory: openframeworks/apps/myApps/acorex
+    #   run: msbuild acorex.sln /p:Configuration=Release /p:Platform=x64 /m
