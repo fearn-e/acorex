@@ -21,7 +21,7 @@ jobs:
     steps:
     - uses: actions/checkout@v4
 
-    - name: Install OF system dependencies
+    - name: Clone OF for system dependency install
       if: matrix.os == 'ubuntu-24.04'
       run: |
         TMP_DIR="${{ github.workspace }}/tmp"
@@ -29,6 +29,10 @@ jobs:
         git clone --filter=blob:none -b acorex \
           https://github.com/fearn-e/openframeworks \
           "$TMP_DIR/openframeworks"
+
+    - name: Install OF system dependencies
+      if: matrix.os == 'ubuntu-24.04'
+      run: |
         sudo bash "${{ github.workspace }}/tmp/openframeworks/scripts/linux/ubuntu/install_dependencies.sh"
 
     - name: Configure CMake
