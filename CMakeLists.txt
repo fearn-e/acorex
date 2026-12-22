@@ -21,6 +21,7 @@
 #   cmake --build build --config Release
 
 # EXTRA ACOREX CMAKE OPTIONS
+#   -DACOREX_STABLE ON - disables the development build flag
 #   -DACOREX_DEPS_FOLDER "" - set where all deps like OF, FluCoMa, etc, are located/downloaded to, defaults to acorex/deps
 #   -DACOREX_CLEAN_DEPS ON - force re-download of deps, completely clears deps folder
 #   -DACOREX_DOWNLOAD_OF_LIBS ON - force invoking OF script download_libs.sh if OF dep was manually downloaded
@@ -31,13 +32,20 @@ cmake_minimum_required(VERSION 3.22)
 set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>DLL")
 
 # default to release builds
-if(NOT CMAKE_BUILD_TYPE)
+if(NOT CMAKE_BUILD_TYPE OR ACOREX_STABLE)
   set(CMAKE_BUILD_TYPE Release CACHE STRING "" FORCE)
 endif()
 
 # app/project name
 set(ACOREX_NAME "ACorEx")
 project(${ACOREX_NAME} LANGUAGES C CXX)
+
+# setup version
+set(ACorEx_VERSION_MAJOR  2  )
+set(ACorEx_VERSION_MINOR  0  )
+set(ACorEx_VERSION_PATCH  0  )
+
+include("${CMAKE_CURRENT_SOURCE_DIR}/cmake/acorex_versioning.cmake")
 
 # setup dependencies
 include("${CMAKE_CURRENT_SOURCE_DIR}/cmake/acorex_dependencies.cmake")
@@ -47,6 +55,9 @@ include("${OF_ROOT}/libs/openFrameworksCompiled/project/CMake/openFrameworks.cma
 
 # main app target + openframeworks linking
 of_add_app(${ACOREX_NAME} ADDONS ofxAudioFile ofxDropdown ofxGui ofxMidi ofxOsc)
+
+# include build directory for version config file
+target_include_directories(${ACOREX_NAME} PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/versioning")
 
 # compile with /bigobj on windows
 if(MSVC)
@@ -74,3 +85,8 @@ FetchContent_MakeAvailable(FluCoMa)
 # link acorex to flucoma
 target_link_libraries(${ACOREX_NAME} PRIVATE FLUID_DECOMPOSITION)
 target_compile_options(${ACOREX_NAME} PRIVATE ${FLUID_ARCH})
+
+execute_process(COMMAND 
+  ${CMAKE_COMMAND} -E env CLICOLOR_FORCE=1
+  ${CMAKE_COMMAND} -E cmake_echo_color --blue --bold "ACorEx build version - ${ACOREX_VERSION_STRING}"
+)
