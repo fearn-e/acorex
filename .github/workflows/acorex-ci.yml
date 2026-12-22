@@ -18,7 +18,8 @@ jobs:
         os: [ubuntu-24.04, windows-latest]
         include:
           - os: windows-latest
-            extra_cmake_args: -G "Visual Studio 17 2022" -A x64
+            #extra_cmake_args: -G "Visual Studio 17 2022" -A x64
+            extra_cmake_args: -A x64
           - os: ubuntu-24.04
             extra_build_args: --parallel 2
       fail-fast: false 
