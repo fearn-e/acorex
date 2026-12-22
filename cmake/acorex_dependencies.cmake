@@ -96,9 +96,18 @@ clone_dep_if_missing("${FLUID_PATH}"                          https://github.com
 #--- flucoma dependencies ---
 clone_dep_if_missing("${HISS_PATH}"                           https://github.com/AlexHarker/HISSTools_Library   main      full)
 execute_process(
-  COMMAND git checkout f3292ad
+  COMMAND git rev-parse --short HEAD
   WORKING_DIRECTORY "${HISS_PATH}"
+  OUTPUT_VARIABLE HISS_GIT_HASH
+  OUTPUT_STRIP_TRAILING_WHITESPACE
 )
+set(HISS_DESIRED_GIT_HASH f3292ad)
+if(NOT ${HISS_DESIRED_GIT_HASH} STREQUAL ${HISS_GIT_HASH})
+  execute_process(
+    COMMAND git -c advice.detachedHead=false checkout ${HISS_DESIRED_GIT_HASH}
+    WORKING_DIRECTORY "${HISS_PATH}"
+  )
+endif()
 file(DOWNLOAD
   https://github.com/nlohmann/json/releases/download/v3.11.3/json.tar.xz
   "${JSON_DOWNLOAD_PATH}"
