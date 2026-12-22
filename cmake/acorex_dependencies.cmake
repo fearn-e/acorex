@@ -62,7 +62,7 @@ set(FMT_PATH                  "${ACOREX_DEPS_FOLDER}/fmt"               CACHE PA
 #--- of ---
 if(NOT OF_ROOT)
   set(OF_ROOT "${ACOREX_DEPS_FOLDER}/openframeworks"  CACHE PATH "")
-  if(NOT EXISTS OF_ROOT)
+  if(NOT EXISTS "${OF_ROOT}")
     set(ACOREX_OF_LIBS_MISSING ON CACHE BOOL "" FORCE)
   endif()
   clone_dep_if_missing("${OF_ROOT}"   https://github.com/fearn-e/openframeworks         acorex    blobless)
