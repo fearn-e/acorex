@@ -49,9 +49,6 @@ function(clone_dep_if_missing depPath depRepoUrl depBranch depHistory)
 endfunction()
 
 #--- dependency paths ---
-if(NOT OF_ROOT)
-  set(OF_ROOT "${ACOREX_DEPS_FOLDER}/openframeworks"  CACHE PATH "")
-endif()
 
 set(FLUID_PATH                "${ACOREX_DEPS_FOLDER}/flucoma-core"      CACHE PATH "")
 
@@ -64,17 +61,29 @@ set(MEMORY_PATH               "${ACOREX_DEPS_FOLDER}/memory"            CACHE PA
 set(FMT_PATH                  "${ACOREX_DEPS_FOLDER}/fmt"               CACHE PATH "")
 
 #--- of ---
-clone_dep_if_missing("${ACOREX_DEPS_FOLDER}/openframeworks"   https://github.com/fearn-e/openframeworks         acorex    blobless)
-if(MSVC)
-  execute_process(COMMAND
-    bash "${OF_ROOT}/scripts/vs/download_libs.sh" -b
-  )
-else()
-  execute_process(COMMAND
-    bash "${OF_ROOT}/scripts/dev/download_libs.sh" -b
-  )
+if(NOT OF_ROOT)
+  set(OF_ROOT "${ACOREX_DEPS_FOLDER}/openframeworks"  CACHE PATH "")
+  if(NOT EXISTS OF_ROOT)
+    set(ACOREX_OF_LIBS_MISSING ON CACHE BOOL "" FORCE)
+  endif()
+  clone_dep_if_missing("${OF_ROOT}"   https://github.com/fearn-e/openframeworks         acorex    blobless)
 endif()
 
+if(ACOREX_OF_LIBS_MISSING OR ACOREX_DOWNLOAD_OF_LIBS)
+  if(MSVC)
+    execute_process(COMMAND
+      bash "${OF_ROOT}/scripts/vs/download_libs.sh" -b
+    )
+  else()
+    execute_process(COMMAND
+      bash "${OF_ROOT}/scripts/dev/download_libs.sh" -b
+    )
+  endif()
+  set(ACOREX_DOWNLOAD_OF_LIBS OFF CACHE BOOL "" FORCE)
+  set(ACOREX_OF_LIBS_MISSING OFF CACHE BOOL "" FORCE)
+else()
+  message(STATUS "Skipping OF lib download...")
+endif()
 
 #--- of addons ---
 clone_dep_if_missing("${OF_ROOT}/addons/ofxDropdown"          https://github.com/fearn-e/ofxDropdown            master    blobless)

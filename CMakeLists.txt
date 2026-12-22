@@ -23,6 +23,7 @@
 # EXTRA ACOREX CMAKE OPTIONS
 #   -DACOREX_DEPS_FOLDER "" - set where all deps like OF, FluCoMa, etc, are located/downloaded to, defaults to acorex/deps
 #   -DACOREX_CLEAN_DEPS ON - force re-download of deps, completely clears deps folder
+#   -DACOREX_DOWNLOAD_OF_LIBS ON - force invoking OF script download_libs.sh if OF dep was manually downloaded
 
 cmake_minimum_required(VERSION 3.22)
 
