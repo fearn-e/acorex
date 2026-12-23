@@ -18,13 +18,13 @@ WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN 
 
 #include <string>
 
-#define ACOREX_MAJOR_VERSION 2
-#define ACOREX_MINOR_VERSION 0
-#define ACOREX_PATCH_VERSION 0
+#include "AcorexVersion.h"
 
-#ifdef _ACOREX_DEVELOPMENT_BUILD
+#if defined ACorEx_STABLE_BUILD
+    #define ACOREX_VERSION_STATUS (std::string)""
+#elif defined ACorEx_DEVELOPMENT_BUILD
     #define ACOREX_VERSION_STATUS (std::string)"development_build"
-#elif _ACOREX_DEBUG
+#elif defined ACorEx_DEBUG_BUILD
     #define ACOREX_VERSION_STATUS (std::string)"debug_build"
 #endif
 

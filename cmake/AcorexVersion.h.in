@@ -1,0 +1,6 @@
+#define ACorEx_VERSION_MAJOR @ACorEx_VERSION_MAJOR@
+#define ACorEx_VERSION_MINOR @ACorEx_VERSION_MINOR@
+#define ACorEx_VERSION_PATCH @ACorEx_VERSION_PATCH@
+#cmakedefine ACorEx_STABLE_BUILD
+#cmakedefine ACorEx_DEVELOPMENT_BUILD
+#cmakedefine ACorEx_DEBUG_BUILD

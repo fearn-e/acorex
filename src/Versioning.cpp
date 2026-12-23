@@ -20,7 +20,7 @@ using namespace Acorex;
 
 void VersionString::ComputeVersionString ( )
 {
-    versionString = "v" + std::to_string ( ACOREX_MAJOR_VERSION ) + "." + std::to_string ( ACOREX_MINOR_VERSION ) + "." + std::to_string ( ACOREX_PATCH_VERSION );
+    versionString = "v" + std::to_string ( ACorEx_VERSION_MAJOR ) + "." + std::to_string ( ACorEx_VERSION_MINOR ) + "." + std::to_string ( ACorEx_VERSION_PATCH );
 #ifdef _ACOREX_STABLE_BUILD
     //
 #else
