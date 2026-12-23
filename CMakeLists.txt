@@ -82,7 +82,7 @@ if(FLUID_PATH)
 endif()
 FetchContent_MakeAvailable(FluCoMa)
 
-# link acorex to flucoma
+# link flucoma
 target_link_libraries(${ACOREX_NAME} PRIVATE FLUID_DECOMPOSITION)
 target_compile_options(${ACOREX_NAME} PRIVATE ${FLUID_ARCH})
 
