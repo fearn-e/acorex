@@ -17,6 +17,7 @@ WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN 
 #pragma once
 
 #include "Utilities/InterfaceDefs.h"
+#include "Utilities/ofxHorizontalPanel.h"
 
 #include <ofxGui.h>
 #include <ofxDropdown.h>
@@ -105,8 +106,6 @@ private:
     void ExplorerAction ( string& dropdownName );
     void SettingsAction ( string& dropdownName );
 
-    void HideDropdowns ( );
-
     // States ----------------------------------------
 
     bool bDraw;
@@ -114,9 +113,7 @@ private:
 
     // Menu Controls / Dropdowns ---------------------
 
-    ofxPanel mAnalyserDropdownPanel;
-    ofxPanel mExplorerDropdownPanel;
-    ofxPanel mSettingsDropdownPanel;
+    ofxHorizontalPanel mActionsMenuPanel;
 
     unique_ptr<ofxDropdown> mAnalyserActionsDropdown;
     unique_ptr<ofxDropdown> mExplorerActionsDropdown;

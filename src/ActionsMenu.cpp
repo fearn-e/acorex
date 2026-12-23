@@ -28,6 +28,7 @@ ActionsMenu::ActionsMenu ( ) : bListenersAdded ( false ), bDraw ( false ), bNeed
 #define TEMP_ANALYSER_X 0
 #define TEMP_EXPLORER_X 200
 #define TEMP_SETTINGS_X 400
+#define TEMP_GAP 5
 
 #define TEMP_ANALYSER_DROPDOWN "Analyser"
 #define TEMP_EXPLORER_DROPDOWN "Explorer"
@@ -38,14 +39,10 @@ void ActionsMenu::Initialise ( )
     bDraw = false;
     RemoveListeners ( );
 
-    mAnalyserDropdownPanel.clear ( );
-    mAnalyserDropdownPanel.setup ( );
-
-    mExplorerDropdownPanel.clear ( );
-    mExplorerDropdownPanel.setup ( );
-    
-    mSettingsDropdownPanel.clear ( );
-    mSettingsDropdownPanel.setup ( );
+    mActionsMenuPanel.clear ( );
+    mActionsMenuPanel.setup ( );
+    mActionsMenuPanel.setPosition ( TEMP_ANALYSER_X, TEMP_ACTIONS_Y );
+    mActionsMenuPanel.disableHeader ( );
 
     ActionStrings actionStrings;
 
@@ -56,9 +53,7 @@ void ActionsMenu::Initialise ( )
     mAnalyserActionsDropdown.reset ( );
     mAnalyserActionsDropdown = make_unique<ofxDropdown> ( static_cast<std::string>(TEMP_ANALYSER_DROPDOWN), 0 );
     for ( auto& action : actionStrings.analyser ) { mAnalyserActionsDropdown->add ( action ); }
-    mAnalyserDropdownPanel.add ( mAnalyserActionsDropdown.get ( ) );
-    //TODO.TEMP - try changing these
-    //mAnalyserActionsDropdown->setSize ( actionWidths, actionHeights );
+    mActionsMenuPanel.add ( mAnalyserActionsDropdown.get ( ) );
     mAnalyserActionsDropdown->disableMultipleSelection ( );
     mAnalyserActionsDropdown->enableCollapseOnSelection ( );
     mAnalyserActionsDropdown->setDropDownPosition ( ofxDropdown::DD_BELOW );
@@ -69,9 +64,7 @@ void ActionsMenu::Initialise ( )
     mExplorerActionsDropdown.reset ( );
     mExplorerActionsDropdown = make_unique<ofxDropdown> ( static_cast<std::string>(TEMP_EXPLORER_DROPDOWN), 0 );
     for ( auto& action : actionStrings.explorer ) { mExplorerActionsDropdown->add ( action ); }
-    mExplorerDropdownPanel.add ( mExplorerActionsDropdown.get ( ) );
-    //TODO.TEMP - try changing these
-    //mExplorerActionsDropdown->setSize ( actionWidths, actionHeights );
+    mActionsMenuPanel.add ( mExplorerActionsDropdown.get ( ) );
     mExplorerActionsDropdown->disableMultipleSelection ( );
     mExplorerActionsDropdown->enableCollapseOnSelection ( );
     mExplorerActionsDropdown->setDropDownPosition ( ofxDropdown::DD_BELOW );
@@ -82,26 +75,27 @@ void ActionsMenu::Initialise ( )
     mSettingsActionsDropdown.reset ( );
     mSettingsActionsDropdown = make_unique<ofxDropdown> ( static_cast<std::string>(TEMP_SETTINGS_DROPDOWN), 0 );
     for ( auto& action : actionStrings.settings ) { mSettingsActionsDropdown->add ( action ); }
-    mSettingsDropdownPanel.add ( mSettingsActionsDropdown.get ( ) );
-    //TODO.TEMP - try changing these
-    //mSettingsActionsDropdown->setSize ( actionWidths, actionHeights );
+    mActionsMenuPanel.add ( mSettingsActionsDropdown.get ( ) );
     mSettingsActionsDropdown->disableMultipleSelection ( );
     mSettingsActionsDropdown->enableCollapseOnSelection ( );
     mSettingsActionsDropdown->setDropDownPosition ( ofxDropdown::DD_BELOW );
     mSettingsActionsDropdown->setBackgroundColor ( mColors.interfaceBackgroundColor );
     mSettingsActionsDropdown->deselect ( );
 
-    mAnalyserDropdownPanel.setPosition ( TEMP_ANALYSER_X, TEMP_ACTIONS_Y );
-    mAnalyserDropdownPanel.setWidthElements ( TEMP_ACTION_WIDTHS );
-    mAnalyserDropdownPanel.disableHeader ( );
 
-    mExplorerDropdownPanel.setPosition ( TEMP_EXPLORER_X, TEMP_ACTIONS_Y );
-    mExplorerDropdownPanel.setWidthElements ( TEMP_ACTION_WIDTHS );
-    mExplorerDropdownPanel.disableHeader ( );
+    //float analyserWidth = mAnalyserActionsDropdown->getWidth ( );
+    //float explorerWidth = mExplorerActionsDropdown->getWidth ( );
+    //float settingsWidth = mSettingsActionsDropdown->getWidth ( );
+    //float currentX = TEMP_ANALYSER_X;
 
-    mSettingsDropdownPanel.setPosition ( TEMP_SETTINGS_X, TEMP_ACTIONS_Y );
-    mSettingsDropdownPanel.setWidthElements ( TEMP_ACTION_WIDTHS );
-    mSettingsDropdownPanel.disableHeader ( );
+    //mAnalyserActionsDropdown->setPosition ( currentX, TEMP_ACTIONS_Y );
+    //currentX += analyserWidth + TEMP_GAP;
+    //mExplorerActionsDropdown->setPosition ( currentX, TEMP_ACTIONS_Y );
+    //currentX += explorerWidth + TEMP_GAP;
+    //mSettingsActionsDropdown->setPosition ( currentX, TEMP_ACTIONS_Y );
+
+    //float totalWidth = analyserWidth + TEMP_GAP + explorerWidth + TEMP_GAP + settingsWidth;
+    //mActionsMenuPanel.setSize ( totalWidth, mActionsMenuPanel.getHeight ( ) );
 
     AddListeners ( );
     bDraw = true;
@@ -113,9 +107,7 @@ void ActionsMenu::Draw ( )
     if ( !bDraw )
     { return; }
 
-    mAnalyserDropdownPanel.draw ( );
-    mExplorerDropdownPanel.draw ( );
-    mSettingsDropdownPanel.draw ( );
+    mActionsMenuPanel.draw ( );
 }
 void ActionsMenu::Update ( )
 {
@@ -141,20 +133,10 @@ void ActionsMenu::RefreshUI ( )
     //TODO.TEMP - add these values to interfacedefs
     int actionHeights = mLayout->getTopBarHeight ( );
 
-    mAnalyserDropdownPanel.setPosition ( TEMP_ANALYSER_X, TEMP_ACTIONS_Y );
+   /* mAnalyserDropdownPanel.setPosition ( TEMP_ANALYSER_X, TEMP_ACTIONS_Y );
     mAnalyserActionsDropdown->setSize ( TEMP_ACTION_WIDTHS, actionHeights );
     mAnalyserDropdownPanel.setWidthElements ( TEMP_ACTION_WIDTHS );
-    mAnalyserDropdownPanel.sizeChangedCB ( );
-
-    mExplorerDropdownPanel.setPosition ( TEMP_EXPLORER_X, TEMP_ACTIONS_Y );
-    mExplorerActionsDropdown->setSize ( TEMP_ACTION_WIDTHS, actionHeights );
-    mExplorerDropdownPanel.setWidthElements ( TEMP_ACTION_WIDTHS );
-    mExplorerDropdownPanel.sizeChangedCB ( );
-
-    mSettingsDropdownPanel.setPosition ( TEMP_SETTINGS_X, TEMP_ACTIONS_Y );
-    mSettingsActionsDropdown->setSize ( TEMP_ACTION_WIDTHS, actionHeights );
-    mSettingsDropdownPanel.setWidthElements ( TEMP_ACTION_WIDTHS );
-    mSettingsDropdownPanel.sizeChangedCB ( );
+    mAnalyserDropdownPanel.sizeChangedCB ( );*/
 }
 
 void ActionsMenu::WindowResized ( )
@@ -171,10 +153,6 @@ void ActionsMenu::AddListeners ( )
     ofAddListener ( mAnalyserActionsDropdown->dropdownHidden_E, this, &ActionsMenu::AnalyserAction );
     ofAddListener ( mExplorerActionsDropdown->dropdownHidden_E, this, &ActionsMenu::ExplorerAction );
     ofAddListener ( mSettingsActionsDropdown->dropdownHidden_E, this, &ActionsMenu::SettingsAction );
-
-    ofAddListener ( mAnalyserActionsDropdown->dropdownWillShow_E, this, &ActionsMenu::HideDropdowns );
-    ofAddListener ( mExplorerActionsDropdown->dropdownWillShow_E, this, &ActionsMenu::HideDropdowns );
-    ofAddListener ( mSettingsActionsDropdown->dropdownWillShow_E, this, &ActionsMenu::HideDropdowns );
 }
 void ActionsMenu::RemoveListeners ( )
 {
@@ -184,10 +162,6 @@ void ActionsMenu::RemoveListeners ( )
     ofRemoveListener ( mAnalyserActionsDropdown->dropdownHidden_E, this, &ActionsMenu::AnalyserAction );
     ofRemoveListener ( mExplorerActionsDropdown->dropdownHidden_E, this, &ActionsMenu::ExplorerAction );
     ofRemoveListener ( mSettingsActionsDropdown->dropdownHidden_E, this, &ActionsMenu::SettingsAction );
-
-    ofRemoveListener ( mAnalyserActionsDropdown->dropdownWillShow_E, this, &ActionsMenu::HideDropdowns );
-    ofRemoveListener ( mExplorerActionsDropdown->dropdownWillShow_E, this, &ActionsMenu::HideDropdowns );
-    ofRemoveListener ( mSettingsActionsDropdown->dropdownWillShow_E, this, &ActionsMenu::HideDropdowns );
 }
 
 
@@ -270,13 +244,4 @@ void ActionsMenu::SettingsAction ( string& dropdownName )
     }
 
     return;
-}
-
-void ActionsMenu::HideDropdowns ( )
-{
-    //TODO.TEMP - THIS STILL DOESN'T WORK QUITE THAT WELL - clicking dropdown 1, then 2, works fine, but then clicking 1 again
-    // in the same sequence doesn't open 1, needs one more click. figure out another way.
-    mAnalyserActionsDropdown->hideDropdown ( false );
-    mExplorerActionsDropdown->hideDropdown ( false );
-    mSettingsActionsDropdown->hideDropdown ( false );
 }
