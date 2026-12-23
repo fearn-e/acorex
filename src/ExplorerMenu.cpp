@@ -750,7 +750,7 @@ void ExplorerMenu::OpenCorpus ( )
 
     bIsCorpusOpen = true;
 
-    ofSetWindowTitle ( "ACoreX - " + mRawView->GetCorpusName ( ) );
+    ofSetWindowTitle ( "ACorEx - " + mRawView->GetCorpusName ( ) );
 
     bool audioStarted = mLiveView.StartAudio ( mAudioSettingsManager.GetCurrentAudioSettings ( ) );
 
