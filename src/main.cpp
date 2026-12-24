@@ -1,6 +1,10 @@
 #include <ofMain.h>
 #include "ofApp.h"
 
+#ifdef TARGET_LINUX
+#include <GLFW/glfw3.h>
+#endif
+
 //========================================================================
 int main( ){
 
@@ -16,6 +20,20 @@ int main( ){
     auto window = ofCreateWindow(settings);
     auto app = make_shared<ofApp>();
 
-    ofRunApp(window, app);
+    //TODO.70
+#ifdef TARGET_LINUX
+    ofPixels icon;
+    if ( ofLoadImage(icon, "icon.png") ) // bin/data/icon.png
+    {
+        //icon.setImageType ( OF_IMAGE_COLOR_ALPHA );
+        auto glfwWindow = std::dynamic_pointer_cast<ofAppGLFWWindow>(window);
+        if ( glfwWindow )
+        {
+            glfwWindow->setWindowIcon ( icon );
+        }
+    }
+#endif
+    
+    ofRunApp ( window, app );
     ofRunMainLoop();
 }
