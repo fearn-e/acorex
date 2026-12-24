@@ -18,16 +18,6 @@ WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN 
 
 #include <string>
 
-#include "AcorexVersion.h"
-
-#if defined ACorEx_STABLE_BUILD
-    #define ACOREX_VERSION_STATUS (std::string)""
-#elif defined ACorEx_DEVELOPMENT_BUILD
-    #define ACOREX_VERSION_STATUS (std::string)"development_build"
-#elif defined ACorEx_DEBUG_BUILD
-    #define ACOREX_VERSION_STATUS (std::string)"debug_build"
-#endif
-
 namespace Acorex {
 
 struct VersionString {

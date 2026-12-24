@@ -16,12 +16,14 @@ WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN 
 
 #include "Versioning.h"
 
+#include "AcorexVersion.h"
+
 using namespace Acorex;
 
 void VersionString::ComputeVersionString ( )
 {
     versionString = "v" + std::to_string ( ACorEx_VERSION_MAJOR ) + "." + std::to_string ( ACorEx_VERSION_MINOR ) + "." + std::to_string ( ACorEx_VERSION_PATCH );
-#ifdef _ACOREX_STABLE_BUILD
+#ifdef ACOREX_BUILD_CONFIG_STABLE
     //
 #else
     std::string compileYear = std::string ( __DATE__ + 7, 4 );
@@ -53,6 +55,12 @@ void VersionString::ComputeVersionString ( )
 
     std::string compileTimestamp = compileDay + "." + compileMonth + "." + compileYear + "_" + compileTime;
 
-    versionString += "_" + ACOREX_VERSION_STATUS + "_" + compileTimestamp;
+#if defined ACOREX_BUILD_CONFIG_RELEASE
+    versionString += "_development_build_" + compileTimestamp;
+#elif defined ACOREX_BUILD_CONFIG_DEBUG
+    versionString += "_debug_build_" + compileTimestamp;
+#else
+    #error "Unknown build configuration!"
+#endif
 #endif
 }

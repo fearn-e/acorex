@@ -12,16 +12,12 @@
 # FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
 # WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-# LINUX BUILD
-#   cmake -S . -B build (? -G Ninja)
-#   cmake --build build (? --parallel 2)
-
-# WINDOWS BUILD
-#   cmake -S . -B build -G "Visual Studio 17 2022" -A x64;
-#   cmake --build build --config Release
+# BUILD
+#   cmake --preset {linux|windows}-{debug|release|stable}
+#   cmake --build build --preset {linux|windows}-{debug|release|stable}
 
 # EXTRA ACOREX CMAKE OPTIONS
-#   -DACOREX_STABLE ON - disables the development build flag
+#   -DBUILD_STABLE ON - disables the development build flag
 #   -DACOREX_DEPS_FOLDER "" - set where all deps like OF, FluCoMa, etc, are located/downloaded to, defaults to acorex/deps
 #   -DACOREX_CLEAN_DEPS ON - force re-download of deps, completely clears deps folder
 #   -DACOREX_DOWNLOAD_OF_LIBS ON - force invoking OF script download_libs.sh if OF dep was manually downloaded
@@ -32,7 +28,7 @@ cmake_minimum_required(VERSION 3.22)
 set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>DLL")
 
 # default to release builds
-if(NOT CMAKE_BUILD_TYPE OR ACOREX_STABLE)
+if(NOT CMAKE_BUILD_TYPE OR BUILD_STABLE)
   set(CMAKE_BUILD_TYPE Release CACHE STRING "" FORCE)
 endif()
 
@@ -55,6 +51,16 @@ include("${OF_ROOT}/libs/openFrameworksCompiled/project/CMake/openFrameworks.cma
 
 # main app target + openframeworks linking
 of_add_app(${ACOREX_NAME} ADDONS ofxAudioFile ofxDropdown ofxGui ofxMidi ofxOsc)
+
+# add stable configuration type
+if(BUILD_STABLE)
+    target_compile_definitions(${ACOREX_NAME} PRIVATE ACOREX_BUILD_CONFIG_STABLE)
+else()
+    target_compile_definitions(${ACOREX_NAME} PRIVATE
+        $<$<CONFIG:Release>:ACOREX_BUILD_CONFIG_RELEASE>
+        $<$<CONFIG:Debug>:ACOREX_BUILD_CONFIG_DEBUG>
+    )
+endif()
 
 # include build directory for version config file
 target_include_directories(${ACOREX_NAME} PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/versioning")

@@ -1,0 +1,119 @@
+{
+    "version": 6,
+    "configurePresets": [
+      {
+        "name": "base",
+        "hidden": true,
+        "binaryDir": "${sourceDir}/build",
+        "cacheVariables": {
+          "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+          "BUILD_STABLE": "OFF"
+        }
+      },
+      {
+        "name": "linux-debug",
+        "displayName": "Linux Debug",
+        "inherits": "base",
+        "condition": {
+          "type": "equals",
+          "lhs": "${hostSystemName}",
+          "rhs": "Linux"
+        },
+        "cacheVariables": {
+          "CMAKE_BUILD_TYPE": "Debug"
+        }
+      },
+      {
+        "name": "linux-release",
+        "displayName": "Linux Release",
+        "inherits": "base",
+        "condition": {
+          "type": "equals",
+          "lhs": "${hostSystemName}",
+          "rhs": "Linux"
+        },
+        "cacheVariables": {
+          "CMAKE_BUILD_TYPE": "Release"
+        }
+      },
+      {
+        "name": "linux-stable",
+        "displayName": "Linux Stable",
+        "inherits": "base",
+        "condition": {
+          "type": "equals",
+          "lhs": "${hostSystemName}",
+          "rhs": "Linux"
+        },
+        "cacheVariables": {
+          "CMAKE_BUILD_TYPE": "Release",
+          "BUILD_STABLE": "ON"
+        }
+      },
+      {
+        "name": "windows-default",
+        "displayName": "Windows (Debug / Release)",
+        "inherits": "base",
+        "condition": {
+          "type": "equals",
+          "lhs": "${hostSystemName}",
+          "rhs": "Windows"
+        }
+      },
+      {
+        "name": "windows-stable",
+        "displayName": "Windows Stable",
+        "inherits": "base",
+        "condition": {
+          "type": "equals",
+          "lhs": "${hostSystemName}",
+          "rhs": "Windows"
+        },
+        "cacheVariables": {
+          "BUILD_STABLE": "ON"
+        }
+      }
+    ],
+    "buildPresets": [
+      {
+        "name": "linux-debug",
+        "displayName": "Build Linux Debug",
+        "configurePreset": "linux-debug",
+        "jobs": 8
+      },
+      {
+        "name": "linux-release",
+        "displayName": "Build Linux Release",
+        "configurePreset": "linux-release",
+        "jobs": 8
+      },
+      {
+        "name": "linux-stable",
+        "displayName": "Build Linux Stable",
+        "configurePreset": "linux-stable",
+        "jobs": 8
+      },
+      {
+        "name": "windows-debug",
+        "displayName": "Build Windows Debug",
+        "configurePreset": "windows-default",
+        "configuration": "Debug",
+        "jobs": 8
+      },
+      {
+        "name": "windows-release",
+        "displayName": "Build Windows Release",
+        "configurePreset": "windows-default",
+        "configuration": "Release",
+        "jobs": 8
+      },
+      {
+        "name": "windows-stable",
+        "displayName": "Build Windows Stable",
+        "configurePreset": "windows-stable",
+        "configuration": "Release",
+        "jobs": 8
+      }
+    ]
+  }
+  
