@@ -1,21 +1,9 @@
 include_guard(GLOBAL)
 
-set(ACOREX_DEPS_ERROR OFF)
-
-if(NOT ACOREX_DEPS_FOLDER)
-  set(ACOREX_DEPS_FOLDER "${CMAKE_CURRENT_SOURCE_DIR}/deps" CACHE PATH "")
-endif()
-
-if(NOT ACOREX_CLEAN_DEPS)
-  set(ACOREX_CLEAN_DEPS OFF)
-endif()
-
-if(NOT EXISTS "${ACOREX_DEPS_FOLDER}")
-  message(WARNING "ACOREX_DEBUG - Dependencies folder does not exist, forcing downloads.")
-  set(ACOREX_CLEAN_DEPS ON)
-elseif(EXISTS "${ACOREX_DEPS_FOLDER}" AND ACOREX_CLEAN_DEPS)
-  message(WARNING "ACOREX_DEBUG - Downloads forced, deleting existing deps folder.")
+if(ACOREX_CLEAN_DEPS)
+  message(WARNING "Downloads forced, deleting existing deps folder.")
   file(REMOVE_RECURSE "${ACOREX_DEPS_FOLDER}")
+  set(ACOREX_CLEAN_DEPS OFF CACHE BOOL "" FORCE)
 endif()
 
 if(NOT EXISTS ${ACOREX_DEPS_FOLDER})

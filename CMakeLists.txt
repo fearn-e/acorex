@@ -17,10 +17,10 @@
 #   cmake --build build --preset {linux|windows}-{debug|release|stable}
 
 # EXTRA ACOREX CMAKE OPTIONS
-#   -DBUILD_STABLE ON - disables the development build flag
-#   -DACOREX_DEPS_FOLDER "" - set where all deps like OF, FluCoMa, etc, are located/downloaded to, defaults to acorex/deps
-#   -DACOREX_CLEAN_DEPS ON - force re-download of deps, completely clears deps folder
-#   -DACOREX_DOWNLOAD_OF_LIBS ON - force invoking OF script download_libs.sh if OF dep was manually downloaded
+option(BUILD_STABLE "Build Stable variant of the Release build type" OFF)
+option(ACOREX_CLEAN_DEPS "Force re-download all dependencies, completely clears deps folder" OFF)
+option(ACOREX_DOWNLOAD_OF_LIBS "Force invoking OF script download_libs.sh, for when OF repo was manually downloaded" OFF)
+set(ACOREX_DEPS_FOLDER "${CMAKE_CURRENT_SOURCE_DIR}/deps" CACHE PATH "Set where all dependencies (OF, FluCoMa, etc) are downloaded to, defaults to acorex/deps")
 
 cmake_minimum_required(VERSION 3.22)
 
