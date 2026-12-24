@@ -4,12 +4,10 @@
 //========================================================================
 int main( ){
 
-    //TODO.68
-    //ofGLFWWindowSettings settings;
-    //settings.numSamples = 4;
-    //settings.decorated = false;
-
-    ofGLWindowSettings settings;
+    ofGLFWWindowSettings settings;
+    settings.numSamples = 4;
+    settings.decorated = true;
+    //ofGLWindowSettings settings;
     settings.setSize(1280, 960);
     settings.setGLVersion(3, 2);
     settings.windowMode = OF_WINDOW;
