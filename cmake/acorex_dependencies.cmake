@@ -76,6 +76,7 @@ endif()
 clone_dep_if_missing("${OF_ROOT}/addons/ofxDropdown"          https://github.com/fearn-e/ofxDropdown            master    blobless)
 clone_dep_if_missing("${OF_ROOT}/addons/ofxAudioFile"         https://github.com/fearn-e/ofxAudioFile           master    blobless)
 clone_dep_if_missing("${OF_ROOT}/addons/ofxMidi"              https://github.com/fearn-e/ofxMidi                master    blobless)
+clone_dep_if_missing("${OF_ROOT}/addons/ofxImGui"             https://github.com/jvcleave/ofxImGui              develop   blobless)
 
 #--- flucoma ---
 clone_dep_if_missing("${FLUID_PATH}"                          https://github.com/fearn-e/flucoma-core           acorex    blobless)

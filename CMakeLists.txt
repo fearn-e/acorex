@@ -50,7 +50,7 @@ include("${CMAKE_CURRENT_SOURCE_DIR}/cmake/acorex_dependencies.cmake")
 include("${OF_ROOT}/libs/openFrameworksCompiled/project/CMake/openFrameworks.cmake")
 
 # main app target + openframeworks linking
-of_add_app(${ACOREX_NAME} ADDONS ofxAudioFile ofxDropdown ofxGui ofxMidi ofxOsc)
+of_add_app(${ACOREX_NAME} ADDONS ofxAudioFile ofxDropdown ofxGui ofxMidi ofxOsc ofxImGui)
 
 # add stable configuration type
 if(BUILD_STABLE)
