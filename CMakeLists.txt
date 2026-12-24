@@ -92,6 +92,21 @@ FetchContent_MakeAvailable(FluCoMa)
 target_link_libraries(${ACOREX_NAME} PRIVATE FLUID_DECOMPOSITION)
 target_compile_options(${ACOREX_NAME} PRIVATE ${FLUID_ARCH})
 
+# copy app data into bin/
+add_custom_command(TARGET ${ACOREX_NAME} POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+        "${CMAKE_CURRENT_SOURCE_DIR}/data"
+        "$<TARGET_FILE_DIR:${ACOREX_NAME}>/data"
+    COMMENT "Copying data directory to output folder..."
+)
+
+# installation
+# configure_file(data/icon.png data/icon.png COPYONLY)
+# message("${CMAKE_INSTALL_BINDIR}")
+# install(DIRECTORY data TYPE BIN) # DESTINATION ${CMAKE_SOURCE_DIR}/bin)
+# install(TARGETS ${ACOREX_NAME} RUNTIME)
+
+# done
 execute_process(COMMAND 
   ${CMAKE_COMMAND} -E env CLICOLOR_FORCE=1
   ${CMAKE_COMMAND} -E cmake_echo_color --blue --bold "ACorEx build version - ${ACOREX_VERSION_STRING}"
