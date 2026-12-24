@@ -38,7 +38,9 @@ void ofApp::setup ( )
     mVersionString.ComputeVersionString ( );
 
     ofSetWindowTitle ( "ACorEx" );
-    
+
+    //TODO.69
+    //ofSetFrameRate ( 60 );
     ofSetVerticalSync ( true );
     ofBackground ( 30 );
 
